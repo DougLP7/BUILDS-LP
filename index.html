@@ -973,6 +973,18 @@
 </div>
 
 <script>
+  /* Rede do Google Ads (Pesquisa Google x Parceiros de pesquisa).
+     Vem do sufixo do URL final configurado no Google Ads: rede={network} */
+  var LP_REDE = (function(){
+    var M = {g:'Pesquisa Google', s:'Parceiros de pesquisa', a:'Parceiros de pesquisa (AI Max)', d:'Rede de Display', ytv:'YouTube', vp:'Parceiros de vídeo', x:'Várias redes (Performance Max)', gtv:'Google TV', u:'Shopping'};
+    var v = '';
+    try { var q = new URLSearchParams(location.search); v = q.get('rede') || q.get('network') || ''; } catch(e){}
+    try { if (v) { sessionStorage.setItem('lp_rede', v); } else { v = sessionStorage.getItem('lp_rede') || ''; } } catch(e){}
+    v = String(v).trim();
+    return v ? (M[v.toLowerCase()] || v) : '';
+  })();
+  function comRede(txt){ txt = txt || ''; return LP_REDE ? (txt ? txt + ' · ' + LP_REDE : LP_REDE) : txt; }
+
   // =====================================================================
   //  CONFIGURAÇÃO
   // =====================================================================
@@ -1177,7 +1189,8 @@
         lead_id: gerarIdLead(),
         nome: nome,
         whatsapp: whatsDigits,
-        botao: origem.botao,
+        botao: comRede(origem.botao),
+        rede: LP_REDE,
         secao: origem.secao,
         formulario: formId === 'leadFormModal' ? 'Janela (pop-up)' : 'Formulário do fim da página',
         pagina: window.location.origin + window.location.pathname,
